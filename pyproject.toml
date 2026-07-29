@@ -1,0 +1,38 @@
+[project]
+name = "steal-ev"
+version = "0.1.0"
+description = "Expected value analysis of stolen base decisions using Statcast data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pybaseball>=2.2.7",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "xgboost>=2.0.0",
+    "plotly>=5.18.0",
+    "requests>=2.31.0",
+    "pyarrow>=12.0.0",
+    "scipy>=1.11.0",
+    "dash>=4.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "B", "C4", "UP", "W", "RUF"]
+ignore = ["E501", "N803", "N806"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+combine-as-imports = true
+
+[tool.ruff.format]
+quote-style = "double"
